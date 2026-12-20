@@ -141,6 +141,7 @@
     "hintSec3": "Across India Today ↓",
     "hintSec4": "Major Weather Events ↓",
     "hintReturn": "Moving back to Today's Weather ↻",
+    "scrollHint": "Scroll down for more info",
 
     "hourlyTelemetry": "Hourly Telemetry",
     "todayProgression": "Today's weather through the day",

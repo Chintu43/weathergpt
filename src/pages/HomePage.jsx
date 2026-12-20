@@ -147,20 +147,71 @@ export function HomePage() {
   const [isReturningToTop, setIsReturningToTop] = useState(false);
   const [returnSunForming, setReturnSunForming] = useState(false);
 
-  /* ── Right-Side Scroll Hint State ── */
-  const [hasScrolled, setHasScrolled] = useState(false);
-  const [hintRemoved, setHintRemoved] = useState(false);
-  const hasScrolledRef = useRef(false);
+  /* ── Right-Side One-Time Scroll Hint State (Persisted Permanently) ── */
+  const SCROLL_HINT_STORAGE_KEY = 'weathergpt_scroll_hint_dismissed';
+  const [hasScrolled, setHasScrolled] = useState(() => {
+    try {
+      return localStorage.getItem(SCROLL_HINT_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [hintRemoved, setHintRemoved] = useState(() => {
+    try {
+      return localStorage.getItem(SCROLL_HINT_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const hasScrolledRef = useRef(hasScrolled);
 
   const markFirstScroll = useCallback(() => {
     if (!hasScrolledRef.current) {
       hasScrolledRef.current = true;
       setHasScrolled(true);
+      try {
+        localStorage.setItem(SCROLL_HINT_STORAGE_KEY, 'true');
+      } catch {
+        // Ignore storage quota/privacy errors
+      }
       setTimeout(() => {
         setHintRemoved(true);
-      }, 600);
+      }, 450);
     }
   }, []);
+
+  useEffect(() => {
+    if (hasScrolledRef.current) return undefined;
+
+    const scrollContainer = document.querySelector('.dashboard-content-scroll');
+    const initialContainerTop = scrollContainer ? scrollContainer.scrollTop : 0;
+    const initialWindowTop = window.scrollY || 0;
+
+    const handleContainerScroll = () => {
+      if (!scrollContainer) return;
+      if (scrollContainer.scrollTop > initialContainerTop + 12) {
+        markFirstScroll();
+      }
+    };
+
+    const handleWindowScroll = () => {
+      if ((window.scrollY || 0) > initialWindowTop + 12) {
+        markFirstScroll();
+      }
+    };
+
+    if (scrollContainer) {
+      scrollContainer.addEventListener('scroll', handleContainerScroll, { passive: true });
+    }
+    window.addEventListener('scroll', handleWindowScroll, { passive: true });
+
+    return () => {
+      if (scrollContainer) {
+        scrollContainer.removeEventListener('scroll', handleContainerScroll);
+      }
+      window.removeEventListener('scroll', handleWindowScroll);
+    };
+  }, [markFirstScroll]);
 
   useEffect(() => {
     if (activeSection !== 0) {
@@ -576,6 +627,20 @@ export function HomePage() {
         <div className="return-loop-banner" role="status" aria-live="polite">
           <span className="return-loop-icon">↻</span>
           <span className="return-loop-text">Moving back to Today's Weather...</span>
+        </div>
+      )}
+
+      {/* ── One-Time Right-Side Scroll Guidance Hint (Home page only) ── */}
+      {!hintRemoved && (
+        <div
+          className={`home-onetime-scroll-hint ${hasScrolled ? 'is-dismissed' : ''}`}
+          role="note"
+          aria-live="polite"
+        >
+          <span className="home-onetime-scroll-hint-text">
+            {t('home.scrollHint', 'Scroll down for more info')}
+          </span>
+          <ChevronDown size={15} className="home-onetime-scroll-hint-arrow" aria-hidden="true" />
         </div>
       )}
 
