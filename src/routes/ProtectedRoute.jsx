@@ -8,13 +8,12 @@ import { useAuth } from '../auth/AuthContext';
  * Guards normal user routes (Home, Map, Alerts, Travel, FarmerGPT, Profile).
  *
  * Rules:
- * - Not authenticated → redirect to /login
+ * - Public access allowed without login
  * - Authenticated AND role === 'admin' → redirect to /admin/email
  *   (Admin users belong in the Admin Portal, not the normal user interface)
- * - Authenticated AND normal user → allow through
  */
 export function ProtectedRoute({ children }) {
-  const { isAuthenticated, user, isLoading } = useAuth();
+  const { user, isLoading } = useAuth();
 
   if (isLoading) {
     return (
@@ -22,10 +21,6 @@ export function ProtectedRoute({ children }) {
         <p>Loading WeatherGPT…</p>
       </div>
     );
-  }
-
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
   }
 
   // Admins must use the Admin Portal, not the normal user interface

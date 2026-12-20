@@ -3,12 +3,22 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 3;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.1rem 1.5rem;
+  gap: 8px;
+  padding: calc(0.75rem + env(safe-area-inset-top, 0px)) 0.9rem 0.75rem;
+  background: linear-gradient(180deg, rgba(3, 7, 18, 0.72) 0%, rgba(3, 7, 18, 0) 100%);
   pointer-events: none;
+}
+
+.landing-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  pointer-events: auto;
 }
 
 .landing-topbar.is-hidden {
@@ -24,50 +34,101 @@
   letter-spacing: 0.04em;
   color: #ffffff;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
 }
 
-.landing-login-btn {
+.landing-enter-btn {
   pointer-events: auto;
   appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  background: rgba(255, 255, 255, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 1px solid rgba(56, 189, 248, 0.72);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.88), rgba(2, 132, 199, 0.92));
   color: #ffffff;
   font-family: var(--font-primary);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  padding: 0.55rem 1.15rem;
+  letter-spacing: 0.1em;
+  padding: 0.55rem 1.05rem;
   border-radius: 999px;
   cursor: pointer;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  white-space: nowrap;
 }
 
-.landing-login-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.58);
+.landing-enter-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.95), rgba(14, 165, 233, 0.98));
+  border-color: rgba(186, 230, 253, 0.95);
+  box-shadow: 0 10px 28px rgba(14, 165, 233, 0.52);
   transform: translateY(-1px);
 }
 
-.landing-login-btn:focus-visible {
+.landing-enter-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.landing-enter-btn:focus-visible {
   outline: 2px solid #7dd3fc;
   outline-offset: 3px;
 }
 
-.landing-login-btn:disabled {
+.landing-enter-btn:disabled {
   cursor: default;
   opacity: 0.7;
 }
 
-@media (max-width: 640px) {
+.landing-enter-btn-icon {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.landing-enter-btn:hover:not(:disabled) .landing-enter-btn-icon {
+  transform: translateX(2px);
+}
+
+.landing-bottom-cta {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0 1.25rem;
+}
+
+.landing-enter-btn--bottom {
+  width: 100%;
+  max-width: 320px;
+  min-height: 48px;
+  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+  padding: 0.85rem 1.75rem;
+  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+
+@media (max-width: 380px) {
   .landing-topbar {
-    padding: 0.9rem 1rem;
+    padding: calc(0.65rem + env(safe-area-inset-top, 0px)) 0.65rem 0.65rem;
+    gap: 6px;
   }
 
-  .landing-login-btn {
-    font-size: 0.72rem;
-    padding: 0.5rem 0.95rem;
+  .landing-topbar-brand {
+    font-size: 0.92rem;
+  }
+
+  .landing-topbar-actions {
+    gap: 6px;
+  }
+
+  .landing-enter-btn {
+    min-height: 36px;
+    font-size: 0.7rem;
+    padding: 0.45rem 0.75rem;
+    letter-spacing: 0.06em;
   }
 }

@@ -104,9 +104,9 @@ export function ResetPasswordPage() {
       if (!res.ok || !data.success) {
         setError(data.message || 'Failed to update password. Please try again.');
       } else {
-        setSuccess('Password updated successfully. Redirecting to login...');
+        setSuccess('Password updated successfully. Redirecting to WeatherGPT...');
         setTimeout(() => {
-          navigate('/login', { replace: true });
+          navigate('/', { replace: true });
         }, 2200);
       }
     } catch (err) {
@@ -154,9 +154,9 @@ export function ResetPasswordPage() {
               <button
                 type="button"
                 className="login-submit"
-                onClick={() => navigate('/login')}
+                onClick={() => navigate('/')}
               >
-                RETURN TO LOGIN
+                RETURN TO WEATHERGPT
               </button>
             </div>
           ) : success ? (
@@ -239,9 +239,9 @@ export function ResetPasswordPage() {
                   type="button"
                   className="login-link"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
-                  onClick={() => navigate('/login')}
+                  onClick={() => navigate('/')}
                 >
-                  <ArrowLeft size={14} /> Return to Login
+                  <ArrowLeft size={14} /> Return to WeatherGPT
                 </button>
               </div>
             </>

@@ -76,7 +76,8 @@
     "alertsTitle": "Weather Alerts & Updates",
     "alertsDesc": "Instant advisories and danger warnings for heavy rainfall and storms.",
     "footer": "WeatherGPT © 2026 — AI Meteorological Warning & Risk Assessment Platform",
-    "loginBtn": "LOGIN"
+    "loginBtn": "LOGIN",
+    "enterBtn": "ENTER"
   },
   "login": {
     "title": "Welcome Back",

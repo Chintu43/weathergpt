@@ -42,6 +42,10 @@ export function LanguageProvider({ children }) {
     return 'en';
   });
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const changeLanguage = useCallback((newLang) => {
     if (!['en', 'te', 'hi'].includes(newLang)) return;
     setLanguageState(newLang);

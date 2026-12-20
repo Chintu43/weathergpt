@@ -160,10 +160,10 @@ export function AdminLoginPage() {
                 type="button"
                 className="login-link"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#e0f2fe' }}
-                onClick={() => navigate('/login')}
+                onClick={() => navigate('/')}
               >
                 <ArrowLeft size={14} />
-                <span>Back to User Login</span>
+                <span>Back to WeatherGPT</span>
               </button>
             </div>
 

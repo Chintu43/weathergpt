@@ -5,7 +5,6 @@ import { AuthProvider } from './auth/AuthContext';
 import { LocationProvider } from './context/LocationContext';
 import { ProtectedRoute, AdminProtectedRoute } from './routes/ProtectedRoute';
 import { LandingPage } from './pages/LandingPage';
-import { LoginPage } from './pages/LoginPage';
 import { AdminLoginPage } from './pages/AdminLoginPage';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 import { AdminDashboardLayout } from './components/layout/AdminDashboardLayout';
@@ -27,16 +26,14 @@ export default function App() {
           <Routes>
             {/* Public Pages */}
             <Route path="/" element={<LandingPage />} />
-            <Route path="/login" element={<LoginPage />} />
+            <Route path="/login" element={<Navigate to="/" replace />} />
             <Route path="/admin/login" element={<AdminLoginPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
 
             {/* ─────────────────────────────────────────────────────────────
-                Normal User Routes
-                Wrapped in ProtectedRoute which:
-                  - Redirects unauthenticated users → /login
-                  - Redirects admin users (role=admin) → /admin/email
+                Public User Routes (No login required)
                 Uses DashboardLayout with BottomNav (user navigation)
+                If an admin session is active, redirects to /admin/email.
             ───────────────────────────────────────────────────────────── */}
             <Route
               element={

@@ -26,9 +26,8 @@ export function ProfilePage() {
   const [radarRefresh, setRadarRefresh] = useState('5 Minutes');
   const [isSaved, setIsSaved] = useState(false);
 
-  const handleLogout = () => {
-    logout();
-    navigate('/login', { replace: true });
+  const handleReturnToIntro = () => {
+    navigate('/');
   };
 
   const handleSavePreferences = () => {
@@ -52,32 +51,34 @@ export function ProfilePage() {
           <div className="profile-avatar-circle">
             <User size={42} className="text-sky" />
           </div>
-          <h3 className="profile-name">{user?.name || 'Weather Analyst'}</h3>
-          <span className="profile-role-badge">{user?.role || 'Senior Meteorologist'}</span>
+          <h3 className="profile-name">{user?.name || 'WeatherGPT Guest'}</h3>
+          <span className="profile-role-badge">{user?.role || 'Public Access'}</span>
 
           <div className="profile-detail-rows">
-            <div className="detail-row">
-              <Mail size={16} className="text-sky" />
-              <span>{user?.email || 'demo@weathergpt.ai'}</span>
-            </div>
+            {user?.email ? (
+              <div className="detail-row">
+                <Mail size={16} className="text-sky" />
+                <span>{user.email}</span>
+              </div>
+            ) : null}
             <div className="detail-row">
               <MapPin size={16} className="text-sky" />
-              <span>{user?.location || 'New Delhi, India'}</span>
+              <span>{user?.location || 'India'}</span>
             </div>
             <div className="detail-row">
               <Shield size={16} className="text-sky" />
-              <span>Access Level: Level-4 Telemetry</span>
+              <span>Live Open-Meteo Telemetry</span>
             </div>
           </div>
 
           <button
             type="button"
             className="logout-button"
-            onClick={handleLogout}
-            aria-label="Sign out of WeatherGPT session"
+            onClick={handleReturnToIntro}
+            aria-label="Return to WeatherGPT Introduction"
           >
             <LogOut size={16} />
-            <span>Sign Out Session</span>
+            <span>Back to Intro</span>
           </button>
         </div>
 

@@ -8,31 +8,37 @@ export function WeatherGPTIntro() {
 
   const features = [
     {
+      id: 'forecast',
       icon: '🌧️',
       title: t('landing.forecastTitle', 'Weather Forecasts'),
       description: t('landing.forecastDesc', 'Real-time weather conditions and forecasts for locations across India.')
     },
     {
+      id: 'cyclone',
       icon: '🌪️',
       title: t('landing.cycloneTitle', 'Cyclone Monitoring'),
       description: t('landing.cycloneDesc', 'Track cyclone-related weather information and risk conditions.')
     },
     {
+      id: 'map',
       icon: '🌊',
       title: t('nav.map', 'Weather Map'),
       description: t('map.subtitle', 'Real-time meteorological layers and atmospheric telemetry.')
     },
     {
+      id: 'alerts',
       icon: '🌡️',
       title: t('landing.alertsTitle', 'Weather Alerts & Updates'),
       description: t('landing.alertsDesc', 'Instant advisories and danger warnings for heavy rainfall and storms.')
     },
     {
+      id: 'farmer',
       icon: '🌾',
       title: t('nav.farmer', 'FarmerGPT'),
       description: t('farmer.subtitle', 'AI-powered precision agricultural intelligence for Indian farmers.')
     },
     {
+      id: 'travel',
       icon: '✈️',
       title: t('nav.travel', 'Travel Planner'),
       description: t('travel.subtitle', '16-day atmospheric travel telemetry and destination risk analysis.')
@@ -90,7 +96,7 @@ export function WeatherGPTIntro() {
         className="landing-features-grid"
       >
         {features.map((item) => (
-          <div key={item.title} className="landing-feature-card">
+          <div key={item.id} className="landing-feature-card">
             <div className="landing-feature-header">
               <span className="landing-feature-icon">{item.icon}</span>
               <strong>{item.title}</strong>
