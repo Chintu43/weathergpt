@@ -4225,3 +4225,180 @@ textarea {
   }
 }
 
+/* ==========================================================================
+   PREMIUM 3D ANIMATED BOTTOM NAV — TRAVEL PLANNER & FARMERGPT ONLY
+   Leaves Home, Weather Map, Alerts, and Profile completely unchanged.
+   ========================================================================== */
+
+@keyframes travelFloat3d {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.03); }
+}
+
+@keyframes compassSwivel {
+  0%, 100% { transform: rotate(-10deg); }
+  25% { transform: rotate(16deg); }
+  50% { transform: rotate(-6deg); }
+  75% { transform: rotate(22deg); }
+}
+
+@keyframes farmerFloat3d {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.03); }
+}
+
+@keyframes sproutGrow3d {
+  0%, 100% { transform: scale(1) rotate(-4deg); }
+  50% { transform: scale(1.09) rotate(5deg); }
+}
+
+/* Shared 3D icon badge foundation (scoped strictly to travel & farmergpt) */
+.bottom-nav-item[data-nav-id="travel"] .bottom-nav-icon-wrapper,
+.bottom-nav-item[data-nav-id="farmergpt"] .bottom-nav-icon-wrapper {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  position: relative;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s ease,
+              border-color 0.22s ease;
+  will-change: transform;
+}
+
+/* ── 1. TRAVEL PLANNER — 3D Cyan/Blue Compass Theme ── */
+.bottom-nav-item[data-nav-id="travel"] {
+  color: #bae6fd;
+}
+
+.bottom-nav-item[data-nav-id="travel"] .bottom-nav-icon-wrapper {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.34) 0%, rgba(2, 132, 199, 0.42) 60%, rgba(12, 74, 110, 0.58) 100%);
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  box-shadow:
+    0 4px 12px rgba(2, 132, 199, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(224, 242, 254, 0.6) inset,
+    0 -2px 4px rgba(3, 105, 161, 0.5) inset;
+  color: #e0f2fe;
+  animation: travelFloat3d 3.4s ease-in-out infinite;
+}
+
+.bottom-nav-item[data-nav-id="travel"] .bottom-nav-icon-wrapper svg {
+  filter: drop-shadow(0 1px 3px rgba(14, 165, 233, 0.65));
+  animation: compassSwivel 5.2s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+
+.bottom-nav-item[data-nav-id="travel"].is-active {
+  color: #ffffff;
+}
+
+.bottom-nav-item[data-nav-id="travel"].is-active .bottom-nav-icon-wrapper {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.56) 0%, rgba(14, 165, 233, 0.62) 60%, rgba(2, 132, 199, 0.72) 100%);
+  border-color: rgba(186, 230, 253, 0.9);
+  box-shadow:
+    0 0 16px rgba(56, 189, 248, 0.62),
+    0 5px 14px rgba(2, 132, 199, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.75) inset;
+  color: #ffffff;
+}
+
+.bottom-nav-item[data-nav-id="travel"] .bottom-nav-active-glow {
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+}
+
+/* ── 2. FARMERGPT — 3D Natural Green Sprout Theme ── */
+.bottom-nav-item[data-nav-id="farmergpt"] {
+  color: #bbf7d0;
+}
+
+.bottom-nav-item[data-nav-id="farmergpt"] .bottom-nav-icon-wrapper {
+  background: linear-gradient(145deg, rgba(74, 222, 128, 0.32) 0%, rgba(22, 163, 74, 0.42) 60%, rgba(20, 83, 45, 0.58) 100%);
+  border: 1px solid rgba(134, 239, 172, 0.55);
+  box-shadow:
+    0 4px 12px rgba(22, 163, 74, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(220, 252, 231, 0.6) inset,
+    0 -2px 4px rgba(21, 128, 61, 0.5) inset;
+  color: #dcfce7;
+  animation: farmerFloat3d 3.8s ease-in-out infinite;
+}
+
+.bottom-nav-item[data-nav-id="farmergpt"] .bottom-nav-icon-wrapper svg {
+  filter: drop-shadow(0 1px 3px rgba(34, 197, 94, 0.65));
+  animation: sproutGrow3d 4.2s ease-in-out infinite;
+  transform-origin: 50% 88%;
+}
+
+.bottom-nav-item[data-nav-id="farmergpt"].is-active {
+  color: #ffffff;
+}
+
+.bottom-nav-item[data-nav-id="farmergpt"].is-active .bottom-nav-icon-wrapper {
+  background: linear-gradient(145deg, rgba(74, 222, 128, 0.54) 0%, rgba(34, 197, 94, 0.6) 60%, rgba(21, 128, 61, 0.72) 100%);
+  border-color: rgba(187, 247, 208, 0.9);
+  box-shadow:
+    0 0 16px rgba(74, 222, 128, 0.62),
+    0 5px 14px rgba(22, 163, 74, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.75) inset;
+  color: #ffffff;
+}
+
+.bottom-nav-item[data-nav-id="farmergpt"] .bottom-nav-active-glow {
+  background: #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.9);
+}
+
+/* Readable labels without glow wash */
+.bottom-nav-item[data-nav-id="travel"] .bottom-nav-label,
+.bottom-nav-item[data-nav-id="farmergpt"] .bottom-nav-label {
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Hover lift for pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .bottom-nav-item[data-nav-id="travel"]:hover .bottom-nav-icon-wrapper {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow:
+      0 0 18px rgba(56, 189, 248, 0.68),
+      0 6px 14px rgba(2, 132, 199, 0.5),
+      0 1px 0 rgba(255, 255, 255, 0.75) inset;
+  }
+
+  .bottom-nav-item[data-nav-id="farmergpt"]:hover .bottom-nav-icon-wrapper {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow:
+      0 0 18px rgba(74, 222, 128, 0.68),
+      0 6px 14px rgba(22, 163, 74, 0.5),
+      0 1px 0 rgba(255, 255, 255, 0.75) inset;
+  }
+}
+
+/* Crisp tactile feedback on tap */
+.bottom-nav-item[data-nav-id="travel"]:active .bottom-nav-icon-wrapper,
+.bottom-nav-item[data-nav-id="farmergpt"]:active .bottom-nav-icon-wrapper {
+  transform: translateY(1px) scale(0.93);
+  transition-duration: 0.08s;
+}
+
+/* Narrow phone sizing so all 6 items stay crisp */
+@media (max-width: 360px) {
+  .bottom-nav-item[data-nav-id="travel"] .bottom-nav-icon-wrapper,
+  .bottom-nav-item[data-nav-id="farmergpt"] .bottom-nav-icon-wrapper {
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+  }
+}
+
+/* Reduced motion: disable continuous floating/swivel/grow animations */
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav-item[data-nav-id="travel"] .bottom-nav-icon-wrapper,
+  .bottom-nav-item[data-nav-id="travel"] .bottom-nav-icon-wrapper svg,
+  .bottom-nav-item[data-nav-id="farmergpt"] .bottom-nav-icon-wrapper,
+  .bottom-nav-item[data-nav-id="farmergpt"] .bottom-nav-icon-wrapper svg {
+    animation: none !important;
+  }
+}
+
